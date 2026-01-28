@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Film Pendek DKV: Dari Sketsa ke Layar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Cosmic Gradient (Red-Purple-Blue). Background: Gradient Mesh. Text: White & Slate. Accents: Neon Orange. -->
+    <!-- Application Structure Plan: 
+        1. Hero Section: Menggunakan animasi gradient background yang bergerak.
+        2. Dashboard: Konten diletakkan dalam "Glassmorphism" cards agar tetap terbaca di atas background berwarna.
+        3. Visual Lab: Simulator kamera tetap dengan gaya dark mode profesional.
+        4. Workflow: Timeline interaktif dengan aksen neon.
+    -->
+    <!-- Visualization & Content Choices: 
+        Semua visualisasi tetap menggunakan Chart.js dengan penyesuaian warna agar kontras dengan tema gelap/gradasi.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #f3f4f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        .camera-frame {
+            border: 4px solid #ffffff;
+            background-color: #000000;
+            overflow: hidden;
+            position: relative;
+            border-radius: 12px;
+        }
+
+        .nav-btn {
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .nav-btn:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .workflow-step {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .workflow-step:hover {
+            transform: scale(1.02);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-black/20 backdrop-blur-md border-b border-white/10 py-4 px-6">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="font-extrabold text-2xl flex items-center gap-2">
+                <span class="drop-shadow-lg">🎬</span>
+                <span class="tracking-tighter">DKV CINEMA</span>
+            </div>
+            <div class="hidden md:flex gap-4">
+                <button onclick="scrollToSection('intro')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold">Intro</button>
+                <button onclick="scrollToSection('types')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold">Genre</button>
+                <button onclick="scrollToSection('visuals')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold">Studio</button>
+                <button onclick="scrollToSection('process')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold">Alur</button>
+                <button onclick="scrollToSection('tips')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold">Tips</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl mx-auto w-full px-6 py-12 space-y-24">
+
+        <!-- SECTION 1: HERO -->
+        <section id="intro" class="text-center space-y-8 py-10">
+            <div class="space-y-4">
+                <h1 class="text-5xl md:text-8xl font-black tracking-tight leading-none text-white drop-shadow-2xl">
+                    BIKIN FILM<br>
+                    <span class="text-yellow-300">PENDEK.</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-white/90 font-medium max-w-3xl mx-auto">
+                    Dari Sketsa ke Layar: Panduan Visual Kreatif untuk Siswa DKV SMK.
+                </p>
+            </div>
+            
+            <div class="inline-flex items-center gap-3 bg-white/10 border border-white/20 px-6 py-3 rounded-2xl backdrop-blur-xl">
+                <span class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></span>
+                <span class="font-mono text-sm font-bold">Mentor: David Ahmad Abrory, S.I.Kom.</span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mt-16 text-left">
+                <div class="glass-card p-8">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-2xl font-extrabold mb-4">Filosofi DKV</h3>
+                    <p class="text-white/80 leading-relaxed text-lg">
+                        Film adalah <strong>desain yang bergerak</strong>. Kita tidak hanya merekam, kita menyusun emosi melalui warna, komposisi, dan durasi.
+                    </p>
+                </div>
+                <div class="glass-card p-8">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="text-2xl font-extrabold mb-4">Goal Materi</h3>
+                    <ul class="space-y-3 text-white/80">
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-yellow-400 rounded-full"></span>
+                            <span>Memahami Storytelling Visual</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-yellow-400 rounded-full"></span>
+                            <span>Teknik Pengambilan Gambar Pro</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-yellow-400 rounded-full"></span>
+                            <span>Manajemen Produksi Mandiri</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: GENRE (GLASS DATA) -->
+        <section id="types" class="glass-card p-8 md:p-12 overflow-hidden">
+            <div class="mb-12 text-center">
+                <h2 class="text-4xl font-black mb-4">⚡ Analisis Genre</h2>
+                <p class="text-white/70 max-w-2xl mx-auto">Pilih medan tempurmu. Setiap genre memiliki tingkat kesulitan dan kebutuhan teknis yang berbeda.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-12 items-center">
+                <div class="lg:col-span-2 bg-black/20 p-6 rounded-3xl border border-white/10">
+                    <div class="chart-container">
+                        <canvas id="genreChart"></canvas>
+                    </div>
+                </div>
+                <div class="grid gap-4">
+                    <div class="bg-white/5 border border-white/10 p-5 rounded-2xl hover:bg-white/10 transition">
+                        <h4 class="font-black text-blue-300">🎭 FIKSI</h4>
+                        <p class="text-xs text-white/60 mt-1">Eksplorasi emosi & akting. Paling menantang di naskah.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-5 rounded-2xl hover:bg-white/10 transition">
+                        <h4 class="font-black text-green-300">📹 DOKUMENTER</h4>
+                        <p class="text-xs text-white/60 mt-1">Realitas visual. Fokus pada wawancara & observasi.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-5 rounded-2xl hover:bg-white/10 transition">
+                        <h4 class="font-black text-purple-300">💡 KONTEN KREATIF</h4>
+                        <p class="text-xs text-white/60 mt-1">Estetika Reels/TikTok. Teknik editing adalah kunci.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: VISUAL STUDIO (DARK MODE PRO) -->
+        <section id="visuals" class="space-y-12">
+            <div class="text-center">
+                <h2 class="text-4xl font-black mb-4">🎥 Virtual Cinema Lab</h2>
+                <p class="text-white/70">Asah insting visualmu. Coba simulator framing di bawah ini.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-8">
+                <!-- Visual Lab (Dark/Pro) -->
+                <div class="lg:col-span-3 bg-zinc-950 p-8 rounded-[32px] border border-white/5 shadow-2xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-3 h-3 bg-red-600 rounded-full animate-ping"></div>
+                            <span class="font-mono text-xs tracking-widest text-zinc-500 uppercase">Live Preview</span>
+                        </div>
+                        <span class="text-zinc-600 font-mono text-xs">ISO 400 | f/2.8 | 1/50</span>
+                    </div>
+                    
+                    <div id="cameraFrame" class="camera-frame aspect-video w-full flex items-center justify-center mb-8">
+                        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 20px 20px;"></div>
+                        <div id="cameraSubject" class="text-8xl transition-all duration-700 drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">📽️</div>
+                        <div class="absolute top-4 left-4 font-mono text-red-500 text-sm font-bold">REC</div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-3">
+                            <span class="text-[10px] uppercase font-bold text-zinc-500 tracking-widest">Shot Scale</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="setShot('wide')" class="bg-zinc-800 hover:bg-white hover:text-black px-4 py-2 rounded-lg text-xs font-bold transition">WIDE</button>
+                                <button onclick="setShot('mid')" class="bg-zinc-800 hover:bg-white hover:text-black px-4 py-2 rounded-lg text-xs font-bold transition">MID</button>
+                                <button onclick="setShot('cu')" class="bg-zinc-800 hover:bg-white hover:text-black px-4 py-2 rounded-lg text-xs font-bold transition">CLOSE UP</button>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <span class="text-[10px] uppercase font-bold text-zinc-500 tracking-widest">Camera Angle</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="setAngle('high')" class="bg-zinc-800 hover:bg-white hover:text-black px-4 py-2 rounded-lg text-xs font-bold transition">HIGH</button>
+                                <button onclick="setAngle('eye')" class="bg-zinc-800 hover:bg-white hover:text-black px-4 py-2 rounded-lg text-xs font-bold transition">EYE</button>
+                                <button onclick="setAngle('low')" class="bg-zinc-800 hover:bg-white hover:text-black px-4 py-2 rounded-lg text-xs font-bold transition">LOW</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Theory Cards -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="glass-card p-6 border-l-4 border-yellow-400">
+                        <h4 class="font-black text-xl mb-4">🎨 Color Mood</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-blue-600/20 p-3 rounded-xl border border-blue-500/30 text-center">
+                                <div class="w-full h-8 bg-blue-600 rounded-md mb-2 shadow-inner"></div>
+                                <span class="text-[10px] font-bold">SEDIIH/DINGIN</span>
+                            </div>
+                            <div class="bg-orange-600/20 p-3 rounded-xl border border-orange-500/30 text-center">
+                                <div class="w-full h-8 bg-orange-600 rounded-md mb-2 shadow-inner"></div>
+                                <span class="text-[10px] font-bold">CERIA/HANGAT</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 border-l-4 border-cyan-400">
+                        <h4 class="font-black text-xl mb-4">🔊 Sound Design</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-4 bg-white/5 p-3 rounded-xl">
+                                <span class="text-2xl">🗣️</span>
+                                <div>
+                                    <p class="font-bold text-sm">Dialog Jelas</p>
+                                    <p class="text-[10px] text-white/50">Wajib terdengar di atas musik.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 bg-white/5 p-3 rounded-xl">
+                                <span class="text-2xl">🍃</span>
+                                <div>
+                                    <p class="font-bold text-sm">Ambience</p>
+                                    <p class="text-[10px] text-white/50">Atmosfer yang bikin hidup.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: FLOW (MODERN) -->
+        <section id="process">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8">
+                    <h2 class="text-4xl font-black">⚙️ Alur Produksi</h2>
+                    <div class="space-y-4">
+                        <div class="workflow-step group cursor-pointer" onclick="toggleStep(0)">
+                            <div class="bg-white/10 group-hover:bg-white/20 p-6 rounded-2xl flex items-center gap-6 border border-white/10 transition">
+                                <span class="text-3xl font-black text-yellow-400">01</span>
+                                <div class="flex-grow">
+                                    <h4 class="font-bold">Pra-Produksi</h4>
+                                    <p class="text-xs text-white/50">90% Kesuksesan ditentukan di sini.</p>
+                                </div>
+                                <span id="arrow-0" class="transition-transform">▼</span>
+                            </div>
+                            <div id="content-0" class="hidden mt-2 p-6 bg-black/20 rounded-2xl text-sm leading-relaxed border border-white/5">
+                                Riset ide, buat sinopsis, dan gambar storyboard. Storyboard adalah peta jalanmu!
+                            </div>
+                        </div>
+
+                        <div class="workflow-step group cursor-pointer" onclick="toggleStep(1)">
+                            <div class="bg-white/10 group-hover:bg-white/20 p-6 rounded-2xl flex items-center gap-6 border border-white/10 transition">
+                                <span class="text-3xl font-black text-blue-400">02</span>
+                                <div class="flex-grow">
+                                    <h4 class="font-bold">Produksi</h4>
+                                    <p class="text-xs text-white/50">Momen eksekusi di lapangan.</p>
+                                </div>
+                                <span id="arrow-1" class="transition-transform">▼</span>
+                            </div>
+                            <div id="content-1" class="hidden mt-2 p-6 bg-black/20 rounded-2xl text-sm leading-relaxed border border-white/5">
+                                Fokus pada kestabilan gambar (tripod) dan pencahayaan yang pas.
+                            </div>
+                        </div>
+
+                        <div class="workflow-step group cursor-pointer" onclick="toggleStep(2)">
+                            <div class="bg-white/10 group-hover:bg-white/20 p-6 rounded-2xl flex items-center gap-6 border border-white/10 transition">
+                                <span class="text-3xl font-black text-purple-400">03</span>
+                                <div class="flex-grow">
+                                    <h4 class="font-bold">Pasca-Produksi</h4>
+                                    <p class="text-xs text-white/50">Menjahit potongan menjadi cerita.</p>
+                                </div>
+                                <span id="arrow-2" class="transition-transform">▼</span>
+                            </div>
+                            <div id="content-2" class="hidden mt-2 p-6 bg-black/20 rounded-2xl text-sm leading-relaxed border border-white/5">
+                                Editing, sound mixing, dan color grading. Tempat keajaiban terjadi!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-10 text-center">
+                    <h4 class="font-black mb-6">Distribusi Energi Kerja</h4>
+                    <div class="chart-container">
+                        <canvas id="workflowChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: TEAM -->
+        <section class="glass-card p-12 text-center">
+            <h2 class="text-4xl font-black mb-12">🏢 The Production Crew</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="p-6 bg-white/5 rounded-3xl border border-white/10 hover:border-yellow-400 transition">
+                    <div class="text-4xl mb-3">👔</div>
+                    <h5 class="font-bold">Sutradara</h5>
+                    <p class="text-[10px] text-white/50">Creative Vision</p>
+                </div>
+                <div class="p-6 bg-white/5 rounded-3xl border border-white/10 hover:border-blue-400 transition">
+                    <div class="text-4xl mb-3">🎥</div>
+                    <h5 class="font-bold">Kameramen</h5>
+                    <p class="text-[10px] text-white/50">Visual Executor</p>
+                </div>
+                <div class="p-6 bg-white/5 rounded-3xl border border-white/10 hover:border-purple-400 transition">
+                    <div class="text-4xl mb-3">💻</div>
+                    <h5 class="font-bold">Editor</h5>
+                    <p class="text-[10px] text-white/50">Story Stitcher</p>
+                </div>
+                <div class="p-6 bg-white/5 rounded-3xl border border-white/10 hover:border-green-400 transition">
+                    <div class="text-4xl mb-3">📋</div>
+                    <h5 class="font-bold">Produser</h5>
+                    <p class="text-[10px] text-white/50">Managerial</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: TIPS -->
+        <section id="tips" class="grid md:grid-cols-2 gap-8">
+            <div class="bg-red-500/20 backdrop-blur-md p-10 rounded-[40px] border border-red-500/30">
+                <h3 class="text-2xl font-black text-red-400 mb-6 flex items-center gap-3">
+                    <span>🚫</span> Awas "Blunder"
+                </h3>
+                <ul class="space-y-4 text-white/80 font-medium">
+                    <li class="flex items-start gap-4">
+                        <span class="text-red-500">✕</span>
+                        <span>Asal Zoom-in/out (bikin pusing)</span>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <span class="text-red-500">✕</span>
+                        <span>Muka Gelap karena Backlight</span>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <span class="text-red-500">✕</span>
+                        <span>Suara "Kresek" Angin</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="bg-emerald-500/20 backdrop-blur-md p-10 rounded-[40px] border border-emerald-500/30">
+                <h3 class="text-2xl font-black text-emerald-400 mb-6 flex items-center gap-3">
+                    <span>✨</span> Pro Secret
+                </h3>
+                <ul class="space-y-4 text-white/80 font-medium">
+                    <li class="flex items-start gap-4">
+                        <span class="text-emerald-500">✓</span>
+                        <span>Pakai Jendela sebagai lampu studio</span>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <span class="text-emerald-500">✓</span>
+                        <span>Rule of Thirds (Komposisi Sepertiga)</span>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <span class="text-emerald-500">✓</span>
+                        <span>Fokus pada detail Close-Up</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-black/40 backdrop-blur-xl border-t border-white/10 py-12 px-6 text-center">
+        <div class="max-w-4xl mx-auto space-y-4">
+            <h2 class="text-3xl font-black">Waktunya Action! 🎬</h2>
+            <p class="text-white/60">Anak DKV bukan cuma jago gambar, tapi jago bercerita lewat cahaya.</p>
+            <div class="pt-8 text-[10px] text-white/30 uppercase tracking-[0.2em]">
+                &copy; 2024 DKV SMK - PAK DAVID AHMAD ABRORY
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Charts Color Palette for Dark Theme
+        const colors = {
+            fiksi: '#60a5fa',
+            doc: '#4ade80',
+            creative: '#c084fc',
+            neutral: 'rgba(255,255,255,0.1)'
+        };
+
+        // Chart 1: Genre
+        const ctxGenre = document.getElementById('genreChart').getContext('2d');
+        new Chart(ctxGenre, {
+            type: 'bar',
+            data: {
+                labels: ['Fiksi', 'Dokumenter', 'ILM', 'Konten'],
+                datasets: [{
+                    label: 'Kesulitan Teknis',
+                    data: [9, 5, 6, 4],
+                    backgroundColor: colors.fiksi,
+                    borderRadius: 8
+                }, {
+                    label: 'Kebutuhan Alat',
+                    data: [8, 4, 7, 3],
+                    backgroundColor: colors.creative,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#fff', font: { weight: 'bold' } } }
+                },
+                scales: {
+                    x: { ticks: { color: 'rgba(255,255,255,0.5)' }, grid: { display: false } },
+                    y: { ticks: { color: 'rgba(255,255,255,0.5)' }, grid: { color: 'rgba(255,255,255,0.1)' } }
+                }
+            }
+        });
+
+        // Chart 2: Workflow
+        const ctxWorkflow = document.getElementById('workflowChart').getContext('2d');
+        new Chart(ctxWorkflow, {
+            type: 'doughnut',
+            data: {
+                labels: ['Pra (40%)', 'Pro (25%)', 'Post (35%)'],
+                datasets: [{
+                    data: [40, 25, 35],
+                    backgroundColor: ['#facc15', '#3b82f6', '#a855f7'],
+                    hoverOffset: 20,
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: '#fff', padding: 20 } }
+                },
+                cutout: '70%'
+            }
+        });
+
+        // Camera Lab Logic
+        const subject = document.getElementById('cameraSubject');
+        function setShot(type) {
+            subject.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            if(type === 'wide') subject.style.transform = 'scale(0.4)';
+            if(type === 'mid') subject.style.transform = 'scale(1)';
+            if(type === 'cu') subject.style.transform = 'scale(3.5)';
+        }
+
+        function setAngle(type) {
+            subject.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            if(type === 'high') subject.style.transform += ' translateY(40px) rotateX(30deg)';
+            if(type === 'eye') subject.style.transform = 'scale(1) translateY(0)';
+            if(type === 'low') subject.style.transform += ' translateY(-40px) rotateX(-30deg)';
+        }
+
+        // Accordion
+        function toggleStep(index) {
+            const content = document.getElementById(`content-${index}`);
+            const arrow = document.getElementById(`arrow-${index}`);
+            content.classList.toggle('hidden');
+            arrow.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        }
+    </script>
+</body>
+</html>
